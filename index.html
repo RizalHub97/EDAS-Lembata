@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Early Warning for Drought Anticipation System (EDAS) Kab. Lembata | BMKG & BPBD</title>
+  <meta name="description" content="Dashboard Peta Interaktif Early Warning For Drought Anticipation Syste (EDAS) Peringatan Dini Kekeringan Kabupaten Lembata - Stasiun Klimatologi BMKG NTT & BPBD Kab. Lembata">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- App Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOPBAR & HEADER (Sesuai Sketsa A & B dan Warna Desain Gambar 1)
+       ======================================================================== -->
+  <header class="topbar">
+    <!-- Brand Title -->
+    <div class="brand-section">
+      <div class="brand-text">
+        <span class="brand-kicker">EARLY WARNING For DROUGHT ANTICIPATION SYSTEM</span>
+        <h1 class="brand-title">KABUPATEN LEMBATA</h1>
+        <span class="brand-subtitle">Peta Peringatan Dini Kekeringan Berbasis Dampak</span>
+      </div>
+    </div>
+
+    <!-- 3 Tabs Navigation (BERANDA, GLOSARIUM, WHAT WE DO) with Active Indicator Underline -->
+    <nav class="nav-tabs-container" aria-label="Navigasi Utama">
+      <button class="nav-tab-btn active" data-tab="tabBeranda">
+        <span>🗺️ BERANDA</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tabGlosarium">
+        <span>📖 GLOSARIUM</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tabFotografi">
+        <span>📷 WHAT WE DO</span>
+      </button>
+    </nav>
+
+    <!-- Header Right: Logos BMKG & BPBD (Loaded from data/logos/) -->
+    <div class="header-logos" title="Folder Logo: data/logos/">
+      <div class="logo-item">
+        <img id="headerLogoBmkg" class="logo-img" src="data/logos/bmkg.png" alt="Logo BMKG" onerror="this.src='data/logos/bmkg.svg'" />
+      </div>
+      <div class="logo-divider"></div>
+      <div class="logo-item">
+        <img id="headerLogoBpbd" class="logo-img" src="data/logos/bpbd.png" alt="Logo BPBD" onerror="this.src='data/logos/bpbd.svg'" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN APP CONTAINER (Tersedia State A dan State B)
+       ======================================================================== -->
+  <main class="main-wrapper" id="mainAppContainer">
+
+    <!-- ====================================================================
+         TAB 1: BERANDA (PETA INTERAKTIF KEKERINGAN)
+         ==================================================================== -->
+    <section class="tab-content-pane active" id="tabBeranda">
+      
+      <!-- Sub-Hero Controls Bar -->
+      <div class="page-hero">
+        <div class="hero-left">
+          <div class="eyebrow">MONITORING DASARIAN KEKERINGAN</div>
+          <h2 style="font-size:24px; font-weight:900; color:#0b376d;">Peta Potensi Dampak & Rekomendasi Aksi</h2>
+          <p>
+            Periode: <strong id="metaPeriodeTanggal">21 - 31 Agustus 2026</strong> • 
+            Status: <span id="metaDasarianBadge" class="banner-badge">Dasarian III Agustus 2026</span> • 
+            Cakupan: <strong id="metaTotalDesa">151 Desa</strong>
+          </p>
+        </div>
+
+        <div class="hero-right-actions">
+          <!-- Dropdown Pemilih Periode Dasarian (Update Tiap 10 Hari) -->
+	  <!-- Tambahkan align-items: flex-end; di style agar rata kanan -->
+          <div style="display:flex; flex-direction:column; gap:3px; align-items: flex-end;">
+            <label for="periodSelect" style="font-size:11px; font-weight:800; color:#68819c; letter-spacing:0.5px;">PILIH DASARIAN (10 HARI):</label>
+            <select id="periodSelect" class="custom-select-box" title="Pilih Periode Dasarian GeoJSON">
+	      <option value="das_2_nov.geojson">Dasarian II November 2026</option>
+	      <option value="das_1_nov.geojson">Dasarian I November 2026</option>
+              <option value="das_3_okt.geojson">Dasarian III Oktober 2026</option>
+              <option value="das_2_okt.geojson">Dasarian II Oktober 2026</option>
+              <option value="das_1_okt.geojson">Dasarian I Oktober 2026</option>
+	      <option value="das_3_sep.geojson">Dasarian III September 2026</option>
+            </select>
+          </div>
+	
+          <!-- Tombol Upload / Update File GeoJSON Baru, disembunyikan menggunakan style="display: none;" --> 
+          <button class="btn-primary" id="uploadGeojsonBtn" title="Upload file GeoJSON baru dari folder data/geojson/" style="display: none;">
+            <span>📥 Update GeoJSON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Map View Layout (Kondisi A: Full Width Map | Kondisi B: Terbagi 2 Kolom Peta & Papan Informasi) -->
+      <div class="map-view-layout">
+        
+        <!-- SISI KIRI: Peta Interaktif Leaflet -->
+        <div class="map-section" id="mapSection">
+          
+          <!-- Badge Judul Atas Peta: "KEKERINGAN" (Sesuai Sketsa A & B) -->
+          <div class="map-top-banner">
+            <span class="banner-icon">☀️</span>
+            <span class="banner-title">KEKERINGAN</span>
+            
+          </div>
+
+          <!-- Map Floating Controls (Pencarian Desa & Filter Kecamatan) -->
+          <div class="map-controls-floating">
+            <div class="search-input-group">
+              <span class="search-icon-sm">🔍</span>
+              <input type="text" id="villageSearchInput" class="map-search-input" placeholder="Cari nama desa..." />
+            </div>
+            <button id="villageSearchBtn" class="btn-icon-sm" title="Cari Desa">➡️</button>
+            
+            <select id="kecamatanFilterSelect" class="map-select-sm" title="Filter Berdasarkan Kecamatan">
+              <option value="ALL">📍 Semua Kecamatan</option>
+            </select>
+
+            <button id="resetMapBtn" class="btn-icon-sm" title="Reset Tampilan Peta">🔄</button>
+          </div>
+
+          <!-- Leaflet Map Container -->
+          <div id="map"></div>
+
+          <!-- POJOK KANAN BAWAH: Kotak Pop-up Legenda Status Peringatan (Sesuai Sketsa A) -->
+          <div class="map-legend-card" id="mapLegendCard">
+            <div class="legend-header">
+              <span class="legend-title">Status Peringatan</span>
+              <span class="legend-total-badge" id="legendCountTotal">151 desa</span>
+            </div>
+            <div class="legend-items">
+              <!-- Awas (Merah) -->
+              <div class="legend-row" data-status="Awas" title="Klik untuk filter desa Awas">
+                <div class="legend-left">
+                  <span class="legend-dot dot-awas"></span>
+                  <span class="legend-label">Awas</span>
+                </div>
+                <span class="legend-count" id="legendCountAwas">-</span>
+              </div>
+              <!-- Siaga (Orange) -->
+              <div class="legend-row" data-status="Siaga" title="Klik untuk filter desa Siaga">
+                <div class="legend-left">
+                  <span class="legend-dot dot-siaga"></span>
+                  <span class="legend-label">Siaga</span>
+                </div>
+                <span class="legend-count" id="legendCountSiaga">-</span>
+              </div>
+              <!-- Waspada (Kuning) -->
+              <div class="legend-row" data-status="Waspada" title="Klik untuk filter desa Waspada">
+                <div class="legend-left">
+                  <span class="legend-dot dot-waspada"></span>
+                  <span class="legend-label">Waspada</span>
+                </div>
+                <span class="legend-count" id="legendCountWaspada">-</span>
+              </div>
+              <!-- Tidak Ada Peringatan (Hijau) -->
+              <div class="legend-row" data-status="Tidak Ada Peringatan" title="Klik untuk filter desa Tidak Ada Peringatan">
+                <div class="legend-left">
+                  <span class="legend-dot dot-aman"></span>
+                  <span class="legend-label">Tidak Ada Peringatan</span>
+                </div>
+                <span class="legend-count" id="legendCountAman">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SISI KANAN: PAPAN INFORMASI (Kondisi B Ketika Desa Diklik Sesuai Sketsa B) -->
+        <aside class="info-panel" id="infoPanel" aria-label="Papan Informasi Desa">
+          
+          <!-- Header Papan Informasi dengan Tanda [X] untuk Close -->
+          <div class="panel-header">
+            <div class="panel-header-title">
+              <div>
+                <span class="panel-kicker">Early Warning for Drought Anticipation System</span>
+                <h3 class="panel-title">PAPAN INFORMASI</h3>
+              </div>
+            </div>
+            <!-- Tombol Close [X] -->
+            <button class="panel-close-btn" id="closePanelBtn" title="Tutup Papan Informasi (Kembali ke Tampilan Peta Penuh)">
+              ✕
+            </button>
+          </div>
+
+          <!-- Body Papan Informasi -->
+          <div class="panel-body">
+            
+            <!-- Identitas Desa & Status -->
+            <div class="village-ident-box">
+              <h2 class="village-name" id="panelNamaDesa">Nama Desa</h2>
+              <div class="district-name" id="panelKecamatan">Kecamatan -</div>
+              <div id="panelStatusBadge" class="status-pill-large status-tag-awas">
+                <span class="status-dot"></span>
+                <strong>STATUS AWAS</strong>
+              </div>
+            </div>
+
+            <!-- Metrik Parameter Iklim & Luas Wilayah -->
+            <div class="metrics-row">
+              <div class="metric-card">
+                <span class="metric-label">JUMLAH PENDUDUK TERDAMPAK</span>
+                <span class="metric-val" id="panelJumlahPenduduk">65 Jiwa</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">JUMLAH PENDUDUK RENTAN</span>
+                <span class="metric-val" id="panelPendudukRentan">5 jiwa</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">LUAS DESA</span>
+                <span class="metric-val" id="panelLuas">5.2 km²</span>
+              </div>
+	      <div class="metric-card">
+                <span class="metric-label">LUAS SAWAH TERDAMPAK</span>
+                <span class="metric-val" id="panelSawah"> 500 Ha</span>
+              </div>
+	      <div class="metric-card">
+                <span class="metric-label">LUAS TANAM</span>
+                <span class="metric-val" id="panelTanam"> 500 Ha</span> 
+	    </div>
+            </div>
+
+            <!-- Bagian DAMPAK (Ditarik Otomatis dari GeoJSON) -->
+            <div class="section-block">
+              <div class="section-title-badge title-dampak">
+                <span>⚠️ POTENSI DAMPAK KEKERINGAN</span>
+              </div>
+              <ul class="info-list" id="panelDampakList">
+                <li class="dampak-item">
+                  <span class="item-num">1</span>
+                  <span class="item-text">Krisis air bersih parah untuk kebutuhan rumah tangga.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Bagian AKSI (Intervensi & Mitigasi Ditarik Otomatis dari GeoJSON) -->
+            <div class="section-block">
+              <div class="section-title-badge title-aksi">
+                <span>🛡️ REKOMENDASI AKSI INTERVENSI / MITIGASI</span>
+              </div>
+              <ul class="info-list" id="panelAksiList">
+                <li class="aksi-item">
+                  <span class="item-num action-num">1</span>
+                  <span class="item-text">Distribusi air bersih darurat mobil tangki BPBD & Dinsos terjadwal.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Catatan Koordinasi -->
+            <div class="panel-footer-note">
+              📍 <em>Data bersumber dari analisis spasial EDAS Stasiun Klimatologi BMKG NTT & BPBD Kab. Lembata untuk periode <span id="panelPeriode">Dasarian III</span>.</em>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: GLOSARIUM (PENJELASAN ISTILAH KLIMATOLOGI & EDAS)
+         ==================================================================== -->
+    <section class="tab-content-pane" id="tabGlosarium">
+      <div class="page-hero">
+        <div class="hero-left">
+          <div class="eyebrow">MEDIA EDUKASI & REFERENSI EDAS</div>
+          <h2 style="font-size:26px; font-weight:900; color:#0b376d;">Glosarium Klimatologi</h2>
+          <p>Penjelasan komprehensif istilah-istilah teknis meteorologi, klimatologi, dan Early Warning For Drought Anticipation System.</p>
+        </div>
+      </div>
+
+      <!-- Filter Kategori & Search Bar -->
+      <div class="glossary-controls-bar">
+        <div class="glossary-search-box">
+          <span class="glossary-search-icon">🔍</span>
+          <input type="text" id="glossarySearchInput" class="glossary-search-input" placeholder="Cari istilah klimatologi (misal: HTH, El Niño, EDAS, Dasarian)..." />
+        </div>
+
+        <div class="glossary-pills-row" id="glossaryPills">
+          <button class="glossary-pill active" data-category="Semua">Semua Kategori</button>
+          <button class="glossary-pill" data-category="Konsep Dasar">Konsep Dasar EDAS</button>
+          <button class="glossary-pill" data-category="Tingkat Peringatan">Tingkat Peringatan</button>
+          <button class="glossary-pill" data-category="Indikator Iklim">Indikator Iklim</button>
+          <button class="glossary-pill" data-category="Parameter Waktu">Parameter Waktu</button>
+          <button class="glossary-pill" data-category="Dinamika Atmosfer">Dinamika Atmosfer</button>
+          <button class="glossary-pill" data-category="Metodologi EDAS">Metodologi & Matriks</button>
+        </div>
+      </div>
+
+      <!-- Glossary Card Grid -->
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: FOTOGRAFI (DOKUMENTASI PERUMUSAN PROJECT EDAS)
+         ==================================================================== -->
+    <section class="tab-content-pane" id="tabFotografi">
+      <div class="page-hero">
+        <div class="hero-left">
+          <div class="eyebrow">DOKUMENTASI KEGIATAN & PROSES PROJECT</div>
+          <h2 style="font-size:26px; font-weight:900; color:#0b376d;">Galeri Fotografi EDAS Lembata</h2>
+          <p>Dokumentasi tahapan perumusan threshold, survei lapangan HTH, FGD lintas sektor, dan verifikasi intervensi kekeringan di Kab. Lembata.</p>
+        </div>
+      </div>
+
+      <!-- Gallery Filter Pills -->
+      <div class="glossary-pills-row" id="galleryFilters" style="margin-bottom: 22px;"></div>
+
+      <!-- Photo Cards Grid (Auto-rendered from data/gallery/) -->
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL: UPDATE / UPLOAD GEOJSON 10-HARIAN
+       ======================================================================== -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-card">
+      <button class="lightbox-close-btn" id="closeUploadModalBtn">✕</button>
+      <h3>Update File GeoJSON 10-Harian</h3>
+      <p>Masukkan file GeoJSON hasil olahan EDAS Dasarian terbaru. Peta akan otomatis memuat polygon desa, status, dampak, dan rekomendasi aksi.</p>
+      
+      <div class="drag-drop-area" id="dragDropArea">
+        <div class="upload-icon">📁</div>
+        <h4>Tarik & Lepaskan File GeoJSON ke Sini</h4>
+        <span>atau klik untuk memilih file dari komputer (.geojson / .json)</span>
+        <input type="file" id="geojsonFileInput" accept=".geojson,.json" style="display:none;" />
+      </div>
+
+      <div style="font-size:12px; color:#68819c; line-height:1.5;">
+        💡 <strong>Tips Update Rutin:</strong> Anda juga bisa langsung menaruh file baru ke dalam folder <code>data/geojson/</code> di direktori proyek ini.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: LIGHTBOX DETAIL FOTOGRAFI
+       ======================================================================== -->
+  <div class="lightbox-modal" id="galleryLightboxModal">
+    <div class="lightbox-container">
+      <button class="lightbox-close-btn" onclick="closeLightbox()">✕</button>
+      <div class="lightbox-img-box">
+        <img id="lightboxImg" src="" alt="Detail Foto" />
+      </div>
+      <div class="lightbox-details">
+        <h3 class="lightbox-title" id="lightboxTitle">Judul Foto</h3>
+        <div class="lightbox-meta" id="lightboxMeta">Metadata</div>
+        <p class="lightbox-desc" id="lightboxDesc">Deskripsi Foto</p>
+        <div class="lightbox-author" id="lightboxAuthor">Narasumber</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER ACCENT (Gaya Gambar 1)
+       ======================================================================== -->
+  <footer class="footer-accent">
+    <div class="footer-left">
+      <span class="footer-badge">BMKG KLIMATOLOGI</span>
+      <span>Pilot Project Early Warning For Drought Anticipation System (EDAS) Kekeringan Kabupaten Lembata</span>
+    </div>
+    <div class="footer-right">
+      <span>Kolaborasi BMKG Stasiun Klimatologi NTT & BPBD Kab. Lembata © 2026</span>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- App Scripts -->
+  <script src="js/geojson_loader.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

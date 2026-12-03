@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="58" fill="#0d3b66" stroke="#e76f51" stroke-width="4"/>
+  <circle cx="60" cy="60" r="50" fill="#1b4965" stroke="#f4a261" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- Orange Triangle (BNPB / BPBD Logo) -->
+  <polygon points="60,20 98,84 22,84" fill="#f77f00" stroke="#ffffff" stroke-width="3"/>
+  <!-- Center symbol -->
+  <circle cx="60" cy="62" r="14" fill="#003049" stroke="#ffffff" stroke-width="2"/>
+  <polygon points="60,52 69,68 51,68" fill="#ffffff"/>
+  <text x="60" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">BPBD</text>
+</svg>

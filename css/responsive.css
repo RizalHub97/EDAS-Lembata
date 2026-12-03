@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Responsive CSS for Tablet & Mobile Devices
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .topbar {
+    padding: 10px 24px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-tabs-container {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--border-light);
+    padding-top: 10px;
+  }
+
+  .state-b-active .map-view-layout {
+    grid-template-columns: 1fr 400px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-wrapper {
+    padding: 14px 16px 20px;
+  }
+
+  .page-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+  }
+
+  .hero-right-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .map-view-layout {
+    height: calc(100vh - 250px);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .state-b-active .map-view-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .map-section {
+    min-height: 420px;
+    height: 480px;
+  }
+
+  .state-b-active .map-section {
+    height: 380px;
+  }
+
+  .info-panel {
+    display: none;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+  }
+
+  .state-b-active .info-panel {
+    display: flex;
+    opacity: 1;
+    transform: none;
+  }
+
+  .map-controls-floating {
+    left: 14px;
+    top: 14px;
+    padding: 4px 8px;
+  }
+
+  .map-search-input {
+    width: 130px;
+  }
+
+  .map-search-input:focus {
+    width: 160px;
+  }
+
+  .map-top-banner {
+    top: auto;
+    bottom: 14px;
+    left: 14px;
+    transform: none;
+    padding: 6px 16px;
+  }
+
+  .map-legend-card {
+    bottom: 14px;
+    right: 14px;
+    min-width: 180px;
+    padding: 12px 14px;
+  }
+
+  .glossary-grid, .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-accent {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 8px 14px;
+  }
+
+  .brand-title {
+    font-size: 17px;
+  }
+
+  .brand-kicker {
+    font-size: 9.5px;
+  }
+
+  .nav-tab-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .logo-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-left h1 {
+    font-size: 22px;
+  }
+
+  .metrics-row {
+    grid-template-columns: 1fr;
+  }
+}

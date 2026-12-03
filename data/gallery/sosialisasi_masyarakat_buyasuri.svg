@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+    <defs>
+      <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2a9d8f" />
+        <stop offset="100%" stop-color="#264653" />
+      </linearGradient>
+      <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    
+    <rect width="800" height="500" fill="url(#grad2)" rx="16"/>
+    <rect width="800" height="500" fill="url(#grid2)" rx="16"/>
+    
+    <circle cx="720" cy="80" r="120" fill="rgba(255,255,255,0.04)" />
+    <circle cx="80" cy="420" r="160" fill="rgba(255,255,255,0.03)" />
+    <path d="M-20,400 Q200,320 450,420 T820,360 L820,500 L-20,500 Z" fill="rgba(0,0,0,0.25)"/>
+
+    <rect x="40" y="38" width="180" height="36" rx="18" fill="#e9c46a" />
+    <text x="130" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">SOSIALISASI</text>
+    
+    <text x="760" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.85)" text-anchor="end">18 Agustus 2026</text>
+
+    <g transform="translate(400, 200)">
+      <circle cx="0" cy="0" r="65" fill="rgba(255,255,255,0.12)" stroke="#e9c46a" stroke-width="3"/>
+      <text x="0" y="20" font-size="56" text-anchor="middle">🌾</text>
+    </g>
+
+    <rect x="30" y="310" width="740" height="160" rx="14" fill="rgba(10, 25, 47, 0.85)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+    <text x="55" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#ffffff">Sosialisasi Diseminasi Informasi IBF ke Kelompok Tan...</text>
+    <text x="55" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#a8dadc">Lokasi: Desa Bean & Tobotani, Kec. Buyasuri | Kategori: Sosialisasi & Edukasi</text>
+    <text x="55" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.85)">Penyuluhan pemanfaatan dashboard IBF 10-harian (Dasarian) kepada kepala desa dan kelompok tani untuk mene...</text>
+    <text x="55" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#e9c46a">Narasumber: Penyuluh Pertanian Lapangan & BMKG</text>
+  </svg>

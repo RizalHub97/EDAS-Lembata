@@ -1,0 +1,591 @@
+/* ==========================================================================
+   Map & Split Layout Styles (Condition A vs Condition B from Image 2)
+   ========================================================================== */
+
+/* Main Map Grid Container */
+.map-view-layout {
+  display: grid;
+  grid-template-columns: 1fr 0px;
+  gap: 0;
+  height: calc(100vh - 210px);
+  min-height: 580px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+/* State B: When a village is clicked -> Split 2 Columns */
+.state-b-active .map-view-layout {
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 22px;
+}
+
+/* Map Section (Left side in State B) */
+.map-section {
+  position: relative;
+  background: #ffffff;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #eef4f8;
+}
+
+/* ==========================================================================
+   Map Overlays & Badges (As drawn in Sketch A & B)
+   ========================================================================== */
+
+/* Top Center Title Banner: "KEKERINGAN" */
+.map-top-banner {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border-card);
+  padding: 8px 24px;
+  border-radius: 30px;
+  box-shadow: 0 6px 20px rgba(11, 55, 109, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  /* Tambahan perbaikan */
+}
+
+.map-top-banner .banner-icon {
+  font-size: 18px;
+}
+
+.map-top-banner .banner-title {
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--bmkg-navy);
+  text-transform: uppercase;
+}
+
+.map-top-banner .banner-badge {
+  background: var(--bmkg-green-light);
+  color: var(--bmkg-green);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+/* Map Search & Filter Floating Bar (Top Left) */
+.map-controls-floating {
+  position: absolute;
+  top: 18px;
+  left: 60px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--border-card);
+  box-shadow: 0 6px 20px rgba(11, 55, 109, 0.08);
+  /* Tambahan Perbaikan */
+}
+
+.search-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.map-search-input {
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  padding: 7px 12px 7px 32px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bmkg-navy);
+  width: 180px;
+  outline: none;
+  transition: width 0.2s, border-color 0.2s;
+}
+
+.map-search-input:focus {
+  width: 230px;
+  border-color: var(--bmkg-navy);
+}
+
+.search-icon-sm {
+  position: absolute;
+  left: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.map-select-sm {
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bmkg-navy);
+  outline: none;
+  cursor: pointer;
+  max-width: 170px;
+}
+
+.btn-icon-sm {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon-sm:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Bottom Right Floating Legend Popup (As drawn in Sketch A)
+   ========================================================================== */
+.map-legend-card {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--border-card);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: 0 10px 30px rgba(11, 55, 109, 0.15);
+  min-width: 240px;
+  pointer-events: auto;
+  transition: all 0.25s;
+}
+
+.legend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.legend-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: var(--bmkg-navy);
+  text-transform: uppercase;
+}
+
+.legend-total-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.2s;
+}
+
+.legend-row:hover {
+  background: #f1f5f9;
+}
+
+.legend-row.dimmed {
+  opacity: 0.35;
+}
+
+.legend-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.dot-awas { background: var(--status-awas); }
+.dot-siaga { background: var(--status-siaga); }
+.dot-waspada { background: var(--status-waspada); }
+.dot-aman { background: var(--status-aman); }
+
+.legend-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.legend-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   State B: Papan Informasi Right Panel (As drawn in Sketch B)
+   ========================================================================== */
+.info-panel {
+  background: #ffffff;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(40px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.state-b-active .info-panel {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Panel Header */
+.panel-header {
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #f8fcff, #eef8f1);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.panel-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--bmkg-green);
+  text-transform: uppercase;
+}
+
+.panel-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--bmkg-navy);
+}
+
+/* Close Button [X] as in wireframe B */
+.panel-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.panel-close-btn:hover {
+  background: var(--status-awas);
+  color: #ffffff;
+  border-color: var(--status-awas);
+  transform: rotate(90deg);
+}
+
+/* Panel Scrollable Content Body */
+.panel-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Village Identity Card */
+.village-ident-box {
+  background: #f8fcff;
+  border: 1px solid var(--border-card);
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.village-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--bmkg-navy);
+  line-height: 1.15;
+}
+
+.district-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Status Pill Large */
+.status-pill-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-top: 6px;
+  width: fit-content;
+}
+
+.status-tag-awas {
+  background: var(--status-awas-bg);
+  color: var(--status-awas);
+  border: 1px solid #fca5a5;
+}
+
+.status-tag-siaga {
+  background: var(--status-siaga-bg);
+  color: var(--status-siaga);
+  border: 1px solid #fdba74;
+}
+
+.status-tag-waspada {
+  background: var(--status-waspada-bg);
+  color: #b45309;
+  border: 1px solid #fde047;
+}
+
+.status-tag-aman {
+  background: var(--status-aman-bg);
+  color: var(--status-aman);
+  border: 1px solid #86efac;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* Key Metrics Row */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.metric-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--bmkg-navy);
+}
+
+/* Sections: DAMPAK & AKSI (As drawn in Sketch B) */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-title-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--bmkg-navy);
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-light);
+}
+
+.section-title-badge.title-dampak {
+  color: #c2410c;
+  border-bottom-color: #fdba74;
+}
+
+.section-title-badge.title-aksi {
+  color: var(--bmkg-green);
+  border-bottom-color: #86efac;
+}
+
+/* Impact & Action Lists */
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dampak-item, .aksi-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: #334155;
+  background: #ffffff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.item-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.item-num.action-num {
+  background: var(--bmkg-green-light);
+  color: var(--bmkg-green);
+}
+
+.item-text {
+  flex: 1;
+}
+
+/* Panel Footer Info */
+.panel-footer-note {
+  margin-top: auto;
+  padding: 12px 14px;
+  background: #f8fcff;
+  border: 1px dashed #bfdbfe;
+  border-radius: 14px;
+  font-size: 11.5px;
+  color: #1e40af;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Custom Leaflet Tooltip Styling
+   ========================================================================== */
+.custom-leaflet-tooltip {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid var(--border-card) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(11, 55, 109, 0.18) !important;
+  padding: 10px 14px !important;
+  font-family: inherit !important;
+}
+
+.custom-leaflet-tooltip:before {
+  display: none !important;
+}
+
+.map-tooltip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tt-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--bmkg-navy);
+}
+
+.tt-status {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.tt-awas { background: var(--status-awas-bg); color: var(--status-awas); }
+.tt-siaga { background: var(--status-siaga-bg); color: var(--status-siaga); }
+.tt-waspada { background: var(--status-waspada-bg); color: #b45309; }
+.tt-aman { background: var(--status-aman-bg); color: var(--status-aman); }
+
+.tt-body {
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+  color: #475569;
+}
